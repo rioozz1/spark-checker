@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spark | Community Node</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #000000; font-family: 'Space Grotesk', sans-serif; color: #ffffff; -webkit-font-smoothing: antialiased; }
+        .input-box { background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.08); transition: all 0.2s ease; }
+        .input-box:focus { border-color: #39FF14; background: rgba(57, 255, 20, 0.01); outline: none; }
+        .btn-spark { background: #ffffff; color: #000000; transition: all 0.2s ease; }
+        .btn-spark:hover { background: #39FF14; transform: translateY(-1px); }
+        .status-dot { width: 6px; height: 6px; background: #39FF14; border-radius: 50%; box-shadow: 0 0 10px #39FF14; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center px-6">
+    <div class="w-full max-w-[380px]">
+        <div class="flex items-center gap-2 mb-16 opacity-90">
+            <div class="h-4 w-4 border-[1.5px] border-[#39FF14] rounded-sm"></div>
+            <span class="text-[10px] font-bold tracking-[0.5em] uppercase text-gray-400">Spark Node</span>
+        </div>
+        <div class="mb-10 text-left">
+            <h2 class="text-[26px] font-medium tracking-tight mb-2">Check eligibility</h2>
+            <p class="text-sm text-gray-500 leading-relaxed">Enter your wallet address to see your $SPARK allocation for the community phase.</p>
+        </div>
+        <div class="space-y-4">
+            <div class="space-y-2">
+                <label class="text-[10px] uppercase tracking-[0.2em] text-gray-600 font-bold">Address</label>
+                <input type="text" id="walletAddr" placeholder="0x... or spark..." class="input-box w-full p-4 rounded-xl text-sm font-mono text-white">
+            </div>
+            <button onclick="checkEligibility()" id="mainBtn" class="btn-spark w-full py-4 rounded-xl text-[11px] font-bold uppercase tracking-[0.2em]">Check Status</button>
+        </div>
+        <div class="mt-24 pt-8 border-t border-white/5 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="status-dot animate-pulse"></div>
+                <span class="text-[9px] uppercase tracking-widest text-gray-600 font-bold">Mainnet Beta 1.0</span>
+            </div>
+            <span class="text-[9px] text-gray-700 font-bold tracking-widest uppercase">© 2026 SPARK</span>
+        </div>
+    </div>
+    <script>
+        function checkEligibility() {
+            const address = document.getElementById('walletAddr').value;
+            const btn = document.getElementById('mainBtn');
+            if(address.length < 8) { alert("Please enter a valid wallet address."); return; }
+            btn.innerText = "Processing...";
+            btn.style.opacity = "0.5";
+            setTimeout(() => {
+                const audio = new Audio('https://www.myinstants.com/media/sounds/anime-wow.mp3');
+                audio.play();
+                alert("ACCESS DENIED\n\nStatus: Address not in snapshot.\nPlease try again in Phase 2. 😂");
+                btn.innerText = "Check Status";
+                btn.style.opacity = "1";
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
